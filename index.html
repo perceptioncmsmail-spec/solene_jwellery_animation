@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SOLÈNE — Fine Diamonds · More than jewellery, a feeling</title>
+<meta name="description" content="Ethically sourced, GIA certified diamonds, hand-set in our atelier. Engagement rings, high-jewellery necklaces, earrings and bracelets.">
+<meta name="theme-color" content="#050b08">
+<link rel="preload" href="assets/fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/hero.webp" as="image" media="(min-width:861px)">
+<link rel="preload" href="assets/img/hero-m.webp" as="image" media="(max-width:860px)">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ============ PRELOADER ============ -->
+<div id="loader" aria-hidden="true">
+  <svg class="ld-gem" viewBox="0 0 120 100">
+    <path d="M30 8h60l26 28-56 58L4 36z M4 36h112 M30 8l14 28 16-28 16 28 14-28 M44 36l16 58 16-58"/>
+  </svg>
+  <div class="ld-word"><span>S</span><span>O</span><span>L</span><span>È</span><span>N</span><span>E</span></div>
+  <div class="ld-sub">Fine Diamonds</div>
+  <div class="ld-count"><b id="ldN">0</b><i>%</i></div>
+  <div class="ld-line"><i></i></div>
+</div>
+
+<div class="cursor" aria-hidden="true"><i></i></div>
+
+<!-- ============ HEADER ============ -->
+<div class="topbar">
+  <p>Complimentary insured shipping on orders over Rs. 100,000</p>
+  <nav><a href="#visit">Book an appointment</a><span></span><a href="#">Track order</a><span></span><a href="#">PKR ₨</a></nav>
+</div>
+<header id="hdr">
+  <a href="#top" class="logo" aria-label="Solène home">
+    <svg viewBox="0 0 24 24" class="logo__gem"><path d="M7 3h10l5 6-10 12L2 9z M2 9h20 M7 3l3 6 2-6 2 6 3-6 M10 9l2 12 2-12"/></svg>
+    <span class="logo__w">SOLÈNE</span><span class="logo__s">Fine Diamonds</span>
+  </a>
+  <nav class="nav">
+    <a href="#top" class="on">Home</a>
+    <a href="#rings">Rings</a>
+    <a href="#necklaces">Necklaces</a>
+    <a href="#shop" data-filter="earrings">Earrings</a>
+    <a href="#shop" data-filter="bracelets">Bracelets</a>
+    <a href="#atelier">The Atelier</a>
+    <a href="#visit">About</a>
+  </nav>
+  <div class="hicons">
+    <button aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+    <button aria-label="Account" class="hide-s"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.2-4 4-6 7.5-6s6.3 2 7.5 6"/></svg></button>
+    <button aria-label="Wishlist" class="hide-s" id="wishBtn"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></svg><em id="wcnt">0</em></button>
+    <button aria-label="Bag" id="bagBtn"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><em id="cnt">0</em></button>
+    <button aria-label="Menu" id="burger" class="burger"><i></i><i></i></button>
+  </div>
+</header>
+<div class="mmenu" id="mmenu">
+  <a href="#top">Home</a><a href="#rings">Rings</a><a href="#necklaces">Necklaces</a><a href="#atelier">The Atelier</a><a href="#shop">Best Sellers</a><a href="#visit">Book a viewing</a>
+</div>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero__media">
+    <picture>
+      <source media="(max-width:860px)" srcset="assets/img/hero-m.webp">
+      <img src="assets/img/hero.webp" alt="Woman in emerald velvet wearing a diamond rivière necklace and pear drop earrings" fetchpriority="high">
+    </picture>
+    <canvas class="dust" id="heroDust"></canvas>
+    <div class="hero__shade"></div>
+  </div>
+  <div class="hero__ui">
+  <div class="hero__copy">
+    <p class="eyebrow h-in">A brighter tomorrow</p>
+    <h1 class="h1 split">Diamonds for<br>life's most<br><em>beautiful</em> moments</h1>
+    <p class="lead h-in">Timeless elegance. Ethically sourced.<br>Expertly crafted. Always yours.</p>
+    <div class="h-in btns">
+      <a href="#shop" class="btn btn--gold"><span>Shop the collection</span><svg viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></a>
+      <a href="#atelier" class="btn btn--ghost"><span>Watch it come alive</span></a>
+    </div>
+  </div>
+  <div class="m-cta h-in"><a href="#shop" class="btn btn--gold"><span>Shop now</span></a><a href="#atelier" class="btn btn--ghost"><span>The Atelier</span></a></div>
+  <p class="hero__side h-in"><em>More than jewellery,</em><br><em>a feeling.</em><i></i></p>
+  <div class="hero__foot h-in">
+    <span>Scroll to discover</span><i class="scrollcue"><b></b></i>
+  </div>
+  </div>
+</section>
+
+<!-- ============ PROMISES ============ -->
+<section class="promises">
+  <div class="promise"><svg viewBox="0 0 32 32"><path d="M9 5h14l6 7-13 15L3 12z M3 12h26 M9 5l4 7 3-7 3 7 4-7 M13 12l3 15 3-15"/></svg><div><h4>Certified Diamonds</h4><p>GIA &amp; IGI graded</p></div></div>
+  <div class="promise"><svg viewBox="0 0 32 32"><path d="M3 9h16v13H3zM19 13h6l4 5v4h-10"/><circle cx="8" cy="23.5" r="2.5"/><circle cx="23" cy="23.5" r="2.5"/></svg><div><h4>Insured Shipping</h4><p>Free over Rs. 100,000</p></div></div>
+  <div class="promise"><svg viewBox="0 0 32 32"><path d="M5 13h22v15H5zM3 9h26v4H3zM16 9v19M16 9c-3-6-9-5-8-1 1 2 8 1 8 1zm0 0c3-6 9-5 8-1-1 2-8 1-8 1z"/></svg><div><h4>Luxury Packaging</h4><p>Hand-wrapped &amp; sealed</p></div></div>
+  <div class="promise"><svg viewBox="0 0 32 32"><path d="M16 3 5 7v8c0 7 5 12 11 14 6-2 11-7 11-14V7z"/><path d="m11 16 4 4 7-8"/></svg><div><h4>Lifetime Care</h4><p>Cleaning, polish &amp; resizing</p></div></div>
+</section>
+
+<!-- ============ MANIFESTO ============ -->
+<section class="manifesto">
+  <p class="eyebrow center">Our philosophy</p>
+  <p class="mani" id="mani">More than jewellery — a story of elegance, crafted to last. Every stone we choose is a quiet promise: rare by nature, perfected by hand, and made to be worn through every chapter of a life well loved.</p>
+  <div class="mani__sig">
+    <svg viewBox="0 0 220 60" class="sig"><path d="M10 42c14-22 28-30 36-24 7 6-12 22-4 24 9 2 18-20 26-18 6 2-4 16 2 17 7 1 13-14 20-13 5 1-2 12 3 12 8 0 15-16 24-16 7 0 3 12 9 12 10 0 24-12 40-14 12-1 22 2 34 0"/></svg>
+    <span>Founder &amp; Master Setter</span>
+  </div>
+</section>
+
+<!-- ============ CATEGORIES ============ -->
+<section class="cats" id="cats">
+  <div class="sec-head">
+    <p class="eyebrow">Discover</p>
+    <h2 class="h2 split">Shop by category</h2>
+  </div>
+  <div class="cats__row">
+    <a href="#rings" class="cat"><span class="cat__o"><img src="assets/img/p-solitaire.webp" alt="" loading="lazy"></span><b>Rings</b></a>
+    <a href="#shop" data-filter="earrings" class="cat"><span class="cat__o"><img src="assets/img/p-pear.webp" alt="" loading="lazy"></span><b>Earrings</b></a>
+    <a href="#necklaces" class="cat"><span class="cat__o"><img src="assets/img/p-pendant.webp" alt="" loading="lazy"></span><b>Necklaces</b></a>
+    <a href="#shop" data-filter="bracelets" class="cat"><span class="cat__o"><img src="assets/img/p-tennis.webp" alt="" loading="lazy"></span><b>Bracelets</b></a>
+    <a href="#rings" class="cat"><span class="cat__o"><img src="assets/img/p-halo.webp" alt="" loading="lazy"></span><b>Engagement</b></a>
+    <a href="#rings" class="cat"><span class="cat__o"><img src="assets/img/p-bands.webp" alt="" loading="lazy"></span><b>Wedding</b></a>
+    <a href="#gift" class="cat"><span class="cat__o"><img src="assets/img/gift.webp" alt="" loading="lazy"></span><b>Gifts</b></a>
+  </div>
+</section>
+
+<!-- ============ THE ATELIER (scroll film) ============ -->
+<section class="film" id="atelier" aria-label="From rough diamond to your finger">
+  <div class="film__pin">
+    <canvas class="film__cv" id="filmCv" data-n="411" data-k="0,82,164,246,328,410"></canvas>
+    <canvas class="dust dust--film" id="filmDust"></canvas>
+    <div class="film__shade"></div>
+    <div class="film__vig"></div>
+
+    <div class="film__intro" id="filmIntro">
+      <p class="eyebrow center">The Atelier</p>
+      <h2 class="h2">From the earth<br><em>to her hand</em></h2>
+      <p class="lead">Scroll slowly — watch one diamond become forever.</p>
+    </div>
+
+    <div class="film__top">
+      <span class="film__eb">The Making of a Solène Solitaire</span>
+      <div class="film__roll"><span class="roll"><b id="chN">01</b></span><i>/ 05</i></div>
+    </div>
+
+    <div class="chap" id="chap">
+      <p class="chap__k" id="chK">Chapter I · Origin</p>
+      <h3 class="chap__t" id="chT">The rough</h3>
+      <p class="chap__p" id="chP">Born a billion years ago, chosen by hand. Only one in a thousand rough crystals meets our standard.</p>
+      <div class="gauges">
+        <div><span>Carat</span><b id="gC">3.40</b></div>
+        <div><span>Facets</span><b id="gF">0</b></div>
+        <div><span>Clarity</span><b id="gQ">Rough</b></div>
+      </div>
+    </div>
+
+    <div class="rail" id="rail">
+      <button data-i="0"><i></i><span>Origin</span></button>
+      <button data-i="1"><i></i><span>The Cut</span></button>
+      <button data-i="2"><i></i><span>Brilliance</span></button>
+      <button data-i="3"><i></i><span>The Setting</span></button>
+      <button data-i="4"><i></i><span>Forever</span></button>
+      <b class="rail__bar"><i id="railFill"></i></b>
+    </div>
+
+    <div class="film__end" id="filmEnd">
+      <p class="eyebrow">The finished piece</p>
+      <h3 class="h3">Solitaire Grace</h3>
+      <p>2.01 ct round brilliant · D colour · VVS1 · Platinum 950</p>
+      <div class="film__buy"><b>Rs. 2,850,000</b><button class="btn btn--gold" data-add="solitaire"><span>Add to bag</span></button></div>
+    </div>
+    <div class="film__load" id="filmLoad"><i></i></div>
+  </div>
+</section>
+
+<!-- ============ SIGNATURE RINGS (horizontal) ============ -->
+<section class="rings" id="rings">
+  <div class="rings__pin">
+    <div class="rings__head">
+      <p class="eyebrow">Signature rings</p>
+      <h2 class="h2 split">Made to be<br><em>asked with</em></h2>
+      <p class="lead">Five icons, each hand-set around a stone chosen for exceptional fire.</p>
+      <div class="rings__prog"><i id="ringsFill"></i></div>
+    </div>
+    <div class="rings__track" id="ringsTrack"></div>
+  </div>
+</section>
+
+<!-- ============ NECKLACES ============ -->
+<section class="neck" id="necklaces">
+  <div class="neck__hero">
+    <div class="neck__img"><img src="assets/img/p-collar.webp" alt="Diamond collar necklace with cascading pear drops" loading="lazy"></div>
+    <div class="neck__copy">
+      <p class="eyebrow">High jewellery · Necklaces</p>
+      <h2 class="h2 split">The <em>Cascade</em><br>collar</h2>
+      <p class="lead">312 diamonds — pear, marquise and round brilliant — set by hand over 640 hours so the light falls like water.</p>
+      <ul class="specs">
+        <li><span>Total weight</span><b>38.6 ct</b></li>
+        <li><span>Colour / Clarity</span><b>E–F · VVS</b></li>
+        <li><span>Metal</span><b>18k white gold</b></li>
+      </ul>
+      <div class="neck__buy"><b>Rs. 18,500,000</b><a href="#visit" class="btn btn--ghost"><span>Request a private viewing</span></a></div>
+    </div>
+  </div>
+  <div class="neck__grid" id="neckGrid"></div>
+</section>
+
+<!-- ============ FEATURE BANNERS ============ -->
+<section class="feats">
+  <article class="feat feat--a">
+    <div class="feat__img"><img src="assets/img/ring-stage.webp" alt="" loading="lazy"></div>
+    <div class="feat__c">
+      <p class="eyebrow">Featured collection</p>
+      <h3 class="h3">The art<br>of forever</h3>
+      <p>Exceptional diamonds for extraordinary people.</p>
+      <a href="#rings" class="btn btn--line"><span>Explore collection</span><svg viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></a>
+    </div>
+  </article>
+  <article class="feat feat--b" id="gift">
+    <div class="feat__img"><img src="assets/img/gift.webp" alt="" loading="lazy"></div>
+    <div class="feat__c">
+      <p class="eyebrow">A gift that</p>
+      <h3 class="h3">Speaks<br>love</h3>
+      <p>Beautifully packaged. Ready to make memories.</p>
+      <a href="#shop" class="btn btn--line"><span>Shop gifts</span><svg viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></a>
+    </div>
+  </article>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marq" aria-hidden="true"><div class="marq__in" id="marq"></div></div>
+
+<!-- ============ BEST SELLERS ============ -->
+<section class="shop" id="shop">
+  <div class="shop__head">
+    <div>
+      <p class="eyebrow">Most loved</p>
+      <h2 class="h2 split">Best sellers</h2>
+    </div>
+    <div class="filters" id="filters">
+      <button data-f="all" class="on">All</button>
+      <button data-f="rings">Rings</button>
+      <button data-f="necklaces">Necklaces</button>
+      <button data-f="earrings">Earrings</button>
+      <button data-f="bracelets">Bracelets</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- ============ 4Cs / STATS ============ -->
+<section class="stats">
+  <div class="stat"><b data-n="1987">0</b><span>Atelier founded</span></div>
+  <div class="stat"><b data-n="57">0</b><span>Facets, hand-checked</span></div>
+  <div class="stat"><b data-n="100" data-s="%">0</b><span>Conflict-free origin</span></div>
+  <div class="stat"><b data-n="12000" data-s="+">0</b><span>Proposals said yes</span></div>
+</section>
+
+<!-- ============ VISIT / BESPOKE ============ -->
+<section class="visit" id="visit">
+  <div class="visit__img"><img src="assets/img/editorial.webp" alt="Woman wearing a cascading diamond necklace and eternity ring" loading="lazy"></div>
+  <div class="visit__c">
+    <p class="eyebrow">Bespoke &amp; appointments</p>
+    <h2 class="h2 split">Let's create<br><em>your</em> heirloom</h2>
+    <p class="lead">Sit with our gemologist, compare stones under daylight lamps, and design a piece that is yours alone. In the salon or by private video.</p>
+    <form id="visitF" class="form">
+      <label><span>Name</span><input required name="n" autocomplete="name"></label>
+      <label><span>Phone or email</span><input required name="c"></label>
+      <label><span>I'm interested in</span>
+        <select name="i"><option>Engagement ring</option><option>Wedding bands</option><option>High-jewellery necklace</option><option>Bespoke design</option></select>
+      </label>
+      <button class="btn btn--gold"><span>Request appointment</span><svg viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="foot__news">
+    <h3 class="h3">Join the Solène circle</h3>
+    <p>First access to new collections and private events.</p>
+    <form id="newsF"><input type="email" required placeholder="Your email address" aria-label="Email"><button aria-label="Subscribe"><svg viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></button></form>
+  </div>
+  <div class="foot__cols">
+    <div><h5>Shop</h5><a href="#rings">Engagement rings</a><a href="#rings">Wedding bands</a><a href="#necklaces">Necklaces</a><a href="#shop">Earrings</a><a href="#shop">Bracelets</a></div>
+    <div><h5>Atelier</h5><a href="#atelier">Our craft</a><a href="#">Diamond guide · 4Cs</a><a href="#">Ethical sourcing</a><a href="#visit">Bespoke</a></div>
+    <div><h5>Care</h5><a href="#">Lifetime care</a><a href="#">Ring sizing</a><a href="#">Shipping &amp; returns</a><a href="#">Contact</a></div>
+    <div><h5>Salon</h5><p>Mon – Sat · 11:00 – 20:00<br>By appointment on Sundays</p></div>
+  </div>
+  <div class="foot__word" aria-hidden="true">SOLÈNE</div>
+  <div class="foot__base"><span>© 2026 Solène Fine Diamonds</span><span>Privacy · Terms</span></div>
+</footer>
+
+<!-- ============ BAG ============ -->
+<div class="scrim" id="scrim"></div>
+<aside class="bag" id="bag" aria-label="Shopping bag">
+  <div class="bag__h"><h4>Your bag</h4><button id="bagClose" aria-label="Close bag">×</button></div>
+  <div class="bag__items" id="bagItems"></div>
+  <div class="bag__f"><div><span>Subtotal</span><b id="bagTot">Rs. 0</b></div><button class="btn btn--gold"><span>Secure checkout</span></button><p>Complimentary insured delivery &amp; luxury packaging.</p></div>
+</aside>
+<div class="toast" id="toast"><svg viewBox="0 0 24 24"><path d="M7 3h10l5 6-10 12L2 9z"/></svg><span id="toastT"></span></div>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
