@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#050b08">
 <link rel="preload" href="assets/fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img/hero.webp" as="image" media="(min-width:861px)">
-<link rel="preload" href="assets/img/hero-m.webp" as="image" media="(max-width:860px)">
+<link rel="preload" href="assets/seq/hero-d/f_0000.webp" as="image" media="(min-width:861px)">
+<link rel="preload" href="assets/seq/hero-m/f_0000.webp" as="image" media="(max-width:860px)">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -60,31 +60,44 @@
 
 <main id="top">
 
-<!-- ============ HERO ============ -->
-<section class="hero" id="hero">
-  <div class="hero__media">
-    <picture>
-      <source media="(max-width:860px)" srcset="assets/img/hero-m.webp">
-      <img src="assets/img/hero.webp" alt="Woman in emerald velvet wearing a diamond rivière necklace and pear drop earrings" fetchpriority="high">
-    </picture>
+<!-- ============ HERO — scroll-driven diamond ============ -->
+<section class="hx" id="hero" aria-label="Solène — diamonds for life's most beautiful moments">
+  <div class="hx__pin">
+    <div class="hx__glow"></div>
+    <canvas class="hx__cv" id="heroCv" data-a="104" data-b="105"></canvas>
     <canvas class="dust" id="heroDust"></canvas>
-    <div class="hero__shade"></div>
-  </div>
-  <div class="hero__ui">
-  <div class="hero__copy">
-    <p class="eyebrow h-in">A brighter tomorrow</p>
-    <h1 class="h1 split">Diamonds for<br>life's most<br><em>beautiful</em> moments</h1>
-    <p class="lead h-in">Timeless elegance. Ethically sourced.<br>Expertly crafted. Always yours.</p>
-    <div class="h-in btns">
-      <a href="#shop" class="btn btn--gold"><span>Shop the collection</span><svg viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></a>
-      <a href="#atelier" class="btn btn--ghost"><span>Watch it come alive</span></a>
+
+    <div class="hx__loupe" id="hxLoupe" aria-hidden="true">
+      <svg class="lp lp--t" id="hxTicksW" viewBox="0 0 600 600"><circle cx="300" cy="300" r="286" class="lp-o"/><g class="lp-ticks" id="hxTicks"></g><circle cx="300" cy="300" r="246" class="lp-i"/></svg>
+      <svg class="lp lp--w" id="hxWords" viewBox="0 0 600 600"><defs><path id="hxArc" d="M300 300 m-262 0 a262 262 0 1 1 524 0 a262 262 0 1 1 -524 0"/></defs><g class="lp-words"><text><textPath href="#hxArc" startOffset="0">EXCELLENT CUT ✦ D COLOUR ✦ VVS1 CLARITY ✦ 2.01 CARAT ✦ 57 FACETS ✦ GIA CERTIFIED ✦</textPath></text></g></svg>
     </div>
-  </div>
-  <div class="m-cta h-in"><a href="#shop" class="btn btn--gold"><span>Shop now</span></a><a href="#atelier" class="btn btn--ghost"><span>The Atelier</span></a></div>
-  <p class="hero__side h-in"><em>More than jewellery,</em><br><em>a feeling.</em><i></i></p>
-  <div class="hero__foot h-in">
-    <span>Scroll to discover</span><i class="scrollcue"><b></b></i>
-  </div>
+
+    <div class="hx__ui" id="hxUi">
+      <p class="eyebrow hx__eb"><span>A brighter tomorrow</span></p>
+      <h1 class="hx__t">
+        <span class="hx__l hx__l--a"><span class="ln"><span>Diamonds for</span></span><span class="ln"><span>life's most</span></span></span>
+        <span class="hx__l hx__l--b"><span class="ln"><span><em>beautiful</em></span></span><span class="ln"><span>moments</span></span></span>
+      </h1>
+      <div class="hx__copy">
+        <p class="lead">Timeless elegance. Ethically sourced. Expertly crafted. Always yours.</p>
+        <div class="btns">
+          <a href="#shop" class="btn btn--gold"><span class="d-only">Shop the collection</span><span class="m-only">Shop now</span><svg viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></a>
+          <a href="#atelier" class="btn btn--ghost"><span>The Atelier</span></a>
+        </div>
+      </div>
+      <div class="hx__spec">
+        <span>N° 001 · Round brilliant</span>
+        <b><i id="hxDeg">000</i>°</b>
+        <span>Turn the stone — scroll</span>
+      </div>
+      <div class="hx__cue"><i class="scrollcue"><b></b></i><span>Scroll</span></div>
+    </div>
+
+    <div class="hx__light" id="hxLight" aria-hidden="true">
+      <p class="eyebrow center">57 facets · one perfect stone</p>
+      <h2><span>Light,</span> <em>perfected.</em></h2>
+    </div>
+    <div class="hx__flash" id="hxFlash"></div>
   </div>
 </section>
 

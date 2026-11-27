@@ -266,6 +266,97 @@ const film = (() => {
 })();
 
 /* ======================================================
+   HERO — scroll-driven rotating diamond (canvas sequence)
+   ====================================================== */
+const hero = (() => {
+  const cv = $('#heroCv'), ctx = cv.getContext('2d', { alpha: false });
+  const sec = $('#hero'), pin = $('.hx__pin'), ui = $('#hxUi'), loupe = $('#hxLoupe'), light = $('#hxLight'), flash = $('#hxFlash');
+  const ticks = $('#hxTicks'), ticksW = $('#hxTicksW'), words = $('#hxWords'), degEl = $('#hxDeg'), la = $('.hx__l--a'), lb = $('.hx__l--b'), lh = $('h2', light);
+  const set = innerWidth <= 860 ? 'm' : 'd';
+  const NA = +cv.dataset.a, NB = +cv.dataset.b, N = NA + NB;
+  const imgs = new Array(N), ok = new Uint8Array(N);
+  const src = i => `assets/seq/hero-${set}/f_${String(i).padStart(4, '0')}.webp`;
+
+  // loupe ticks
+  let t = '';
+  for (let i = 0; i < 120; i++) { const a = i * 3 * Math.PI / 180, mj = i % 10 === 0, r1 = 286, r2 = mj ? 270 : 278;
+    t += `<line class="${mj ? 'mj' : ''}" x1="${300 + r1 * Math.cos(a)}" y1="${300 + r1 * Math.sin(a)}" x2="${300 + r2 * Math.cos(a)}" y2="${300 + r2 * Math.sin(a)}"/>`; }
+  ticks.innerHTML = t;
+  gsap.set(loupe, { xPercent: -50, yPercent: -50, x: 0, y: 0 });
+  
+
+  // loading: frame 0 first, then coarse→fine, rotation before push-in
+  const order = [0], seen = new Uint8Array(N); seen[0] = 1;
+  const push = i => { if (!seen[i]) { seen[i] = 1; order.push(i); } };
+  for (const s of [8, 4, 2, 1]) { for (let i = 0; i < NA; i += s) push(i); for (let i = NA; i < N; i += s) push(i); }
+  push(N - 1);
+  let resolveReady; const ready = new Promise(r => resolveReady = r);
+  (() => { let q = 0;
+    const next = () => { if (q >= order.length) return; const i = order[q++], im = new Image(); im.decoding = 'async'; im.src = src(i);
+      const done = () => { imgs[i] = im; ok[i] = 1; need = true; if (i === 0) resolveReady(); next(); };
+      im.decode ? im.decode().then(done, () => { if (i === 0) resolveReady(); next(); }) : (im.onload = done); };
+    for (let p = 0; p < 6; p++) next(); })();
+
+  let dpr; function size() { dpr = Math.min(devicePixelRatio || 1, 1.5); cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientHeight * dpr); need = true; }
+  let lastRot = -1, need = true, base = 0, pa = 0, pb = 0, rotT = 0, rotC = 0, pushT = 0, pushC = 0, last = '';
+  const near = (i, lo, hi) => { if (ok[i]) return i; for (let d = 1; d < hi - lo; d++) { if (i - d >= lo && ok[i - d]) return i - d; if (i + d < hi && ok[i + d]) return i + d; } return -1; };
+  function place(im, pz) {
+    const iw = im.naturalWidth, ih = im.naturalHeight, cw = cv.width, ch = cv.height;
+    const k = gsap.parseEase('power2.out')(clamp(pz * 1.7)), cov = Math.max(cw / iw, ch / ih) * 1.06;
+    const s = set === 'd' ? lerp(Math.min(cov * .84 / 1.06, cw / iw * .95), cov, k) : lerp(Math.min(cw * 1.05 / iw, ch * 1.25 / ih), cov, k);
+    const dw = iw * s, dh = ih * s; return [(cw - dw) / 2, (ch - dh) / 2 - (set === 'm' ? ch * .045 * (1 - k) : 0), dw, dh];
+  }
+  function draw() {
+    let a, b = -1, f = 0, pz = 0;
+    if (pushC > .02) { const x = Math.min(NB - 1, pushC); a = near(NA + Math.floor(x), NA, N); b = near(NA + Math.min(NB - 1, Math.floor(x) + 1), NA, N); f = x % 1; pz = pushC / (NB - 1); }
+    else { const r = ((rotC % NA) + NA) % NA, i = Math.floor(r); a = near(i, 0, NA); b = near((i + 1) % NA, 0, NA); f = r - i; }
+    if (a < 0) return;
+    const key = a + ':' + b + ':' + f.toFixed(2) + ':' + pz.toFixed(3);
+    if (key === last && !need) return; last = key; need = false;
+    ctx.globalAlpha = 1; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height);
+    const r = place(imgs[a], pz); ctx.drawImage(imgs[a], ...r);
+    if (b >= 0 && b !== a && f > .04 && fast < .35) { ctx.globalAlpha = f; ctx.drawImage(imgs[b], ...place(imgs[b], pz)); ctx.globalAlpha = 1; }
+  }
+  let prevT = performance.now(), fast = 0;
+  gsap.ticker.add(() => {
+    const now = performance.now(), dt = Math.min(64, now - prevT); prevT = now;
+    if (pa <= 0 && !reduce) { base = (base + dt * NA / 14000) % NA; rotT = base; }
+    const d = rotT - rotC; rotC = Math.abs(d) < .005 ? rotT : rotC + d * .2; fast = Math.abs(d * .2);
+    const e = pushT - pushC; pushC = Math.abs(e) < .005 ? pushT : pushC + e * .2;
+    draw();
+    const deg = Math.round((((rotC % NA) + NA) % NA) / NA * 360);
+    degEl.textContent = String(pushC > .02 ? 360 : deg).padStart(3, '0');
+    if (rotC !== lastRot) { lastRot = rotC; ticksW.style.transform = `rotate(${rotC / NA * 90}deg)`; words.style.transform = `rotate(${-rotC / NA * 140}deg)`; }
+  });
+  size(); addEventListener('resize', size);
+
+  function update(p) {
+    pa = clamp(p / .5); pb = clamp((p - .5) / .4); const pf = clamp((p - .9) / .1);
+    if (pa > 0) rotT = base + (2 * NA - base) * gsap.parseEase('power1.inOut')(pa);
+    pushT = pb * (NB - 1) * .84;
+    const vw = innerWidth / 100;
+    gsap.set(la, { x: -pa * 10 * vw, opacity: 1 - pa * .35 }); gsap.set(lb, { x: pa * 10 * vw, opacity: 1 - pa * .35 });
+    gsap.set(ui, { opacity: 1 - clamp(pb * 2.6), visibility: pb > .4 ? 'hidden' : 'visible' });
+    gsap.set(loupe, { scale: 1 + pa * .08 + pb * 1.6, opacity: (1 - clamp(pb * 1.8)) });
+    const lo = clamp((pb - .3) / .25);
+    gsap.set(light, { opacity: lo, visibility: lo > 0 ? 'visible' : 'hidden' }); gsap.set(lh, { scale: .9 + pb * .22 });
+    gsap.set(flash, { opacity: pf < .25 ? pf / .25 * .3 : .3 * (1 - clamp((pf - .25) / .45)) });
+    pin.style.setProperty('--veil', gsap.parseEase('power1.inOut')(clamp((p - .84) / .13)).toFixed(3));
+    gsap.set(cv, { opacity: 1 - clamp((p - .94) / .05) });
+  }
+  const st = ScrollTrigger.create({ trigger: sec, start: 'top top', end: 'bottom bottom', onUpdate: s => update(s.progress), onRefresh: s => update(s.progress) });
+  update(0);
+
+  // subtle pointer parallax (desktop)
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    const tx = gsap.quickTo('.hx__t', 'x', { duration: 1.2, ease: 'power3' }), ty = gsap.quickTo('.hx__t', 'y', { duration: 1.2, ease: 'power3' });
+    const gx = gsap.quickTo('.hx__glow', 'x', { duration: 1.6, ease: 'power3' }), gy = gsap.quickTo('.hx__glow', 'y', { duration: 1.6, ease: 'power3' });
+    sec.addEventListener('mousemove', e => { const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5; tx(x * -18); ty(y * -12); gx(x * 60); gy(y * 40); });
+  }
+  return { ready, st };
+})();
+
+/* ======================================================
    SCROLL ANIMATIONS
    ====================================================== */
 function animations() {
@@ -279,10 +370,6 @@ function animations() {
     lastY = scroll;
   });
 
-  // hero scroll-out
-  gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
-    .to('.hero__media img', { scale: 1.0, yPercent: 8, ease: 'none' }, 0)
-    .to('.hero__ui', { y: () => -innerHeight * .22, opacity: 0, ease: 'none' }, 0);
 
   // promises
   gsap.from('.promise', { y: 40, opacity: 0, duration: 1.1, stagger: .1, ease: 'power3.out', scrollTrigger: { trigger: '.promises', start: 'top 88%' } });
@@ -298,7 +385,7 @@ function animations() {
   $$('.split').forEach(el => { if (el.closest('.hero')) return;
     gsap.from($$('.ln>span', el), { yPercent: 110, duration: 1.3, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 86%' } });
   });
-  $$('.eyebrow, .lead').forEach(el => { if (el.closest('.hero,.film')) return;
+  $$('.eyebrow, .lead').forEach(el => { if (el.closest('.hx,.film')) return;
     gsap.from(el, { y: 24, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
   });
 
@@ -359,10 +446,9 @@ function animations() {
 /* ======================================================
    PRELOADER & INTRO
    ====================================================== */
-const heroImg = $('.hero__media img');
 const ready = Promise.all([
   document.fonts ? document.fonts.ready : Promise.resolve(),
-  heroImg.complete ? Promise.resolve() : new Promise(r => { heroImg.onload = heroImg.onerror = r; }),
+  Promise.race([hero.ready, new Promise(r => setTimeout(r, 6000))]),
   new Promise(r => setTimeout(r, 1400))
 ]);
 const ld = { v: 0 };
@@ -379,9 +465,10 @@ ready.then(() => {
       .to('.ld-gem, .ld-sub, .ld-count, .ld-line', { opacity: 0, duration: .5 }, '<')
       .to('#loader', { clipPath: 'inset(0 0 100% 0)', duration: 1.2, ease: 'expo.inOut' }, '-=.3')
       .add(() => { $('#loader').remove(); lenis.start(); })
-      .from('.hero__media', { scale: 1.22, duration: 2.6, ease: 'expo.out' }, '-=1')
-      .from('.hero__copy .ln>span', { yPercent: 115, duration: 1.5, stagger: .1, ease: 'expo.out' }, '-=2.3')
-      .from('.h-in', { y: 30, opacity: 0, duration: 1.2, stagger: .1, ease: 'power3.out' }, '-=1.6')
+      .from('.hx__cv', { scale: 1.25, opacity: 0, duration: 2.6, ease: 'expo.out' }, '-=1')
+      .from('.hx__loupe .lp', { opacity: 0, duration: 2, stagger: .15, ease: 'power2.out' }, '-=2.2')
+      .from('.hx__l .ln>span', { yPercent: 115, duration: 1.5, stagger: .1, ease: 'expo.out' }, '-=2.1')
+      .from('.hx__eb, .hx__copy, .hx__spec, .hx__cue', { y: 24, opacity: 0, duration: 1.2, stagger: .1, ease: 'power3.out' }, '-=1.4')
       .from('#hdr, .topbar', { y: -30, opacity: 0, duration: 1.2, ease: 'power3.out', clearProps: 'transform,opacity' }, '-=1.6');
     animations();
   });

@@ -13,7 +13,15 @@ Structure
   assets/vendor/             gsap 3.12.5, ScrollTrigger, lenis (local copies, no CDN)
   assets/fonts/              Cormorant Garamond + Manrope (woff2, self-hosted)
   assets/img/                product + editorial photography (WebP)
+  assets/seq/hero-d|hero-m  hero diamond sequence
   assets/seq/d, assets/seq/m 411-frame scroll film (desktop 1600x900, mobile 720x960)
+
+Hero — "Turn the stone"
+  - A real 3D-looking round brilliant rotates as you scroll (seamless 360° loop, auto-turns slowly when idle),
+    framed by a rotating jeweller's loupe ring and a live rotation counter.
+  - Keep scrolling and the camera dives into the table facet -> "Light, perfected." -> soft gold flash into the page.
+  - 209 frames: assets/seq/hero-d (1600x900) and hero-m (720x720 square, phones & portrait tablets).
+  - data-a (rotation frames) / data-b (push-in frames) on #heroCv.
 
 The Atelier film (diamond making -> setting -> on the finger)
   - Canvas image sequence scrubbed by scroll, never <video>, so it cannot stutter on seek.
