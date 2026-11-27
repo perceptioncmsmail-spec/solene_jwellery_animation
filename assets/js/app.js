@@ -196,10 +196,11 @@ const film = (() => {
     const im = imgs[i], iw = im.naturalWidth, ih = im.naturalHeight, cw = cv.width, ch = cv.height;
     const desk = !isM();
     const tab = desk && cw / ch < 1.6;
-    let s = tab ? Math.max(cw / iw, ch / ih * .82) : Math.max(cw / iw, ch / ih) * (desk ? 1.1 : 1.02);
+    const ph = set === 'm';
+    let s = ph ? cw / iw : tab ? Math.max(cw / iw, ch / ih * .82) : Math.max(cw / iw, ch / ih) * (desk ? 1.1 : 1.02);
     const dw = iw * s, dh = ih * s;
     const sh = desk ? clamp(.07 + (1.78 - cw / ch) * .2, .07, .17) : 0;
-    let x = (cw - dw) / 2 + cw * sh, y = tab ? ch - dh : (ch - dh) / 2;
+    let x = (cw - dw) / 2 + cw * sh, y = tab || (ph && dh < ch) ? ch - dh : (ch - dh) / 2;
     x = tab ? Math.max(cw - dw, cw * .62 - dw / 2) : Math.min(0, Math.max(cw - dw, x));
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cw, ch);
     ctx.drawImage(im, x, y, dw, dh);
