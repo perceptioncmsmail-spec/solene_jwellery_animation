@@ -104,20 +104,6 @@ function setFilter(f) {
 }
 $$('#filters button').forEach(b => b.addEventListener('click', () => setFilter(b.dataset.f)));
 
-/* ---------- cursor & tilt ---------- */
-const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
-if (fine) {
-  const cur = $('.cursor'), xs = gsap.quickTo(cur, 'x', { duration: .3, ease: 'power3' }), ys = gsap.quickTo(cur, 'y', { duration: .3, ease: 'power3' });
-  addEventListener('mousemove', e => { xs(e.clientX); ys(e.clientY); }, { passive: true });
-  document.addEventListener('mouseover', e => cur.classList.toggle('big', !!e.target.closest('a,button,.card__img,.rcard__img')));
-  $$('.card__img').forEach(el => {
-    const rx = gsap.quickTo(el, 'rotationX', { duration: .6, ease: 'power3' }), ry = gsap.quickTo(el, 'rotationY', { duration: .6, ease: 'power3' });
-    gsap.set(el, { transformPerspective: 900 });
-    el.addEventListener('mousemove', e => { const r = el.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - .5) * 8); rx(-((e.clientY - r.top) / r.height - .5) * 8); });
-    el.addEventListener('mouseleave', () => { rx(0); ry(0); });
-  });
-}
-
 /* ---------- gold dust (canvas) ---------- */
 function Dust(cv, count, opts = {}) {
   const ctx = cv.getContext('2d'); let w, h, dpr, on = false, raf;
@@ -272,7 +258,7 @@ const film = (() => {
 const hero = (() => {
   const cv = $('#heroCv'), ctx = cv.getContext('2d', { alpha: false });
   const sec = $('#hero'), pin = $('.hx__pin'), ui = $('#hxUi'), loupe = $('#hxLoupe'), light = $('#hxLight'), flash = $('#hxFlash');
-  const ticks = $('#hxTicks'), ticksW = $('#hxTicksW'), words = $('#hxWords'), degEl = $('#hxDeg'), la = $('.hx__l--a'), lb = $('.hx__l--b'), lh = $('h2', light);
+  const ticks = $('#hxTicks'), ticksW = $('#hxTicksW'), words = $('#hxWords'), la = $('.hx__l--a'), lb = $('.hx__l--b'), lh = $('h2', light);
   const set = innerWidth <= 860 ? 'm' : 'd';
   const NA = +cv.dataset.a, NB = +cv.dataset.b, N = NA + NB;
   const imgs = new Array(N), ok = new Uint8Array(N);
@@ -325,8 +311,6 @@ const hero = (() => {
     const d = rotT - rotC; rotC = Math.abs(d) < .005 ? rotT : rotC + d * .2; fast = Math.abs(d * .2);
     const e = pushT - pushC; pushC = Math.abs(e) < .005 ? pushT : pushC + e * .2;
     draw();
-    const deg = Math.round((((rotC % NA) + NA) % NA) / NA * 360);
-    degEl.textContent = String(pushC > .02 ? 360 : deg).padStart(3, '0');
     if (rotC !== lastRot) { lastRot = rotC; ticksW.style.transform = `rotate(${rotC / NA * 90}deg)`; words.style.transform = `rotate(${-rotC / NA * 140}deg)`; }
   });
   size(); addEventListener('resize', size);
@@ -348,12 +332,6 @@ const hero = (() => {
   const st = ScrollTrigger.create({ trigger: sec, start: 'top top', end: 'bottom bottom', onUpdate: s => update(s.progress), onRefresh: s => update(s.progress) });
   update(0);
 
-  // subtle pointer parallax (desktop)
-  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
-    const tx = gsap.quickTo('.hx__t', 'x', { duration: 1.2, ease: 'power3' }), ty = gsap.quickTo('.hx__t', 'y', { duration: 1.2, ease: 'power3' });
-    const gx = gsap.quickTo('.hx__glow', 'x', { duration: 1.6, ease: 'power3' }), gy = gsap.quickTo('.hx__glow', 'y', { duration: 1.6, ease: 'power3' });
-    sec.addEventListener('mousemove', e => { const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5; tx(x * -18); ty(y * -12); gx(x * 60); gy(y * 40); });
-  }
   return { ready, st };
 })();
 
@@ -469,7 +447,7 @@ ready.then(() => {
       .from('.hx__cv', { scale: 1.25, opacity: 0, duration: 2.6, ease: 'expo.out' }, '-=1')
       .from('.hx__loupe .lp', { opacity: 0, duration: 2, stagger: .15, ease: 'power2.out' }, '-=2.2')
       .from('.hx__l .ln>span', { yPercent: 115, duration: 1.5, stagger: .1, ease: 'expo.out' }, '-=2.1')
-      .from('.hx__eb, .hx__copy, .hx__spec, .hx__cue', { y: 24, opacity: 0, duration: 1.2, stagger: .1, ease: 'power3.out' }, '-=1.4')
+      .from('.hx__eb, .hx__copy, .hx__cue', { y: 24, opacity: 0, duration: 1.2, stagger: .1, ease: 'power3.out' }, '-=1.4')
       .from('#hdr, .topbar', { y: -30, opacity: 0, duration: 1.2, ease: 'power3.out', clearProps: 'transform,opacity' }, '-=1.6');
     animations();
   });
